@@ -1,4 +1,5 @@
-import type { Key, ReactNode } from "react";
+import type { ActionDispatch, Key, ReactNode } from "react";
+import type { LaunchesState, LaunchesAction } from "../utils/launchesReducer";
 
 export interface GlobalLaunchesData {
   launches: Launch[];
@@ -17,11 +18,16 @@ export interface Launch {
   details?: string | null;
 }
 
+export interface LaunchesListProps {
+  state: LaunchesState;
+  dispatch: ActionDispatch<[action: LaunchesAction]>;
+}
+
 export interface LaunchCardProps {
   imgSrc: string | null | undefined;
   name: string;
   rocketName: string | null | undefined;
-  onClick: (e: React.MouseEvent<HTMLButtonElement> ) => void;
+  onClick: (e: React.MouseEvent<HTMLButtonElement>) => void;
 }
 
 export interface LaunchModalProps {

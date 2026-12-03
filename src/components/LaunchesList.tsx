@@ -1,15 +1,6 @@
-import { type ActionDispatch } from "react";
-import {
-  type LaunchesAction,
-  type LaunchesState,
-} from "../utils/launchesReducer";
 import { LaunchCard } from "./LaunchCard";
 import { SimpleGrid, Stack, Text, Title } from "@mantine/core";
-
-export interface LaunchesListProps {
-  state: LaunchesState;
-  dispatch: ActionDispatch<[action: LaunchesAction]>;
-}
+import type { LaunchesListProps } from "../types/types";
 
 export const LaunchesList = ({ state, dispatch }: LaunchesListProps) => {
   if (state.isLoading) {
